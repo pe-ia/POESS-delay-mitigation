@@ -9,13 +9,13 @@ import urllib.error
 import urllib.request
 import xml.dom.minidom as minidom
 
-IMAGE = "camunda/zeebe:8.8.0"          # the engine and version of BPMN/docker-compose.yml
+IMAGE = "camunda/zeebe:8.8.0"          # the engine and version of the BPMN setup of the course example
 CONTAINER = "p5-zeebe-dmn-check"
 PORT = 8089
 BASE = f"http://localhost:{PORT}"
 ENV = {
-    "CAMUNDA_SECURITY_AUTHENTICATION_UNPROTECTEDAPI": "true",   # as in BPMN/docker-compose.yml
-    "CAMUNDA_SECURITY_AUTHORIZATIONS_ENABLED": "false",        # as in BPMN/docker-compose.yml
+    "CAMUNDA_SECURITY_AUTHENTICATION_UNPROTECTEDAPI": "true",   # as in the BPMN setup of the course example
+    "CAMUNDA_SECURITY_AUTHORIZATIONS_ENABLED": "false",        # as in the BPMN setup of the course example
     "CAMUNDA_DATA_SECONDARYSTORAGE_TYPE": "none",              # no Elasticsearch: deploying and evaluating need no database
 }
 

@@ -1,56 +1,31 @@
-# POESS Example
+# POESS delay mitigation (P5)
 
-This repository contains two minimal reference implementations for process-oriented and event-driven software systems:
+This repository holds the P5 prototype (delay impact mitigation) of group 11 in 02268. It is built with DCR graphs on dcrgraphs.net, Siddhi and Python.
 
-- a BPMN-based setup built with Camunda Zeebe, Siddhi, and Python
-- a DCR-based setup built with DCR Graph, Siddhi, and Python
-
-The goal is to give students a lightweight starting point for exploring workflow automation, event processing, and integration patterns in a hands-on way.
-
-> The BPMN and DCR projects are separate implementations. They are designed to be copied, modified, and extended independently.
+It started as a copy of the DCR setup of the course example. The BPMN setup of the course example (a food-order workflow) is not part of P5 and was removed.
 
 ---
 
 ## Repository structure
 
 ```text
-POESS-example/
-├── BPMN/
-│   ├── bpmn/
-│   ├── deployer/
-│   ├── event_streams/
-│   ├── logging_service/
-│   ├── siddhi/
-│   ├── docker-compose.yml
-│   └── README.md
+POESS-delay-mitigation/
 ├── DCR/
 │   ├── logging_service/
 │   ├── microservice/
+│   ├── replay/
 │   ├── siddhi/
+│   ├── tools/
 │   ├── docker-compose.yml
 │   ├── README.md
 │   └── rebuild.sh
+├── DMN/
+│   └── check_dmn.py
 ├── DevTools/
 │   └── docker-compose.yml
 ├── README.md
 └── .gitignore
 ```
-
----
-
-## BPMN project
-
-The BPMN implementation focuses on process orchestration using Camunda Zeebe together with a Siddhi-based event layer and Python service components.
-
-Key characteristics:
-
-- order processing modeled as a BPMN workflow
-- Zeebe as the workflow engine
-- Siddhi handling event routing and processing
-- Python deployment services for communication and integration
-- logging and process tracking for debugging and inspection
-
-For the BPMN-specific setup and commands, see [BPMN/README.md](BPMN/README.md).
 
 ---
 
@@ -71,7 +46,7 @@ For the DCR-specific setup and commands, see [DCR/README.md](DCR/README.md).
 
 ## Prerequisites
 
-To run either stack locally, you need:
+To run the stack locally, you need:
 
 - Docker Engine or Docker Desktop
 - Docker Compose
@@ -92,14 +67,7 @@ But notice, that from our experience the DevTools we provice gives much clearer 
 
 ## Running the examples
 
-From the project root, navigate into the implementation you want to run:
-
-```bash
-cd BPMN
-docker compose up --build
-```
-
-or:
+From the project root:
 
 ```bash
 cd DCR
@@ -116,7 +84,6 @@ docker compose down
 
 ## Development notes
 
-- The BPMN and DCR folders are intentionally separate and can be used independently.
 - The repository is intended as a foundation for student projects and course examples.
 - The design is intentionally minimal so it can be extended with more complex workflows, services, and event patterns.
 
@@ -124,9 +91,7 @@ docker compose down
 
 ## Useful links
 
-- [BPMN/README.md](BPMN/README.md)
 - [DCR/README.md](DCR/README.md)
-- [BPMN/event_streams/README.md](BPMN/event_streams/README.md)
 
 ---
 
@@ -186,7 +151,7 @@ We kept its design and rewrote its contents for P5. The changes were made with t
 
 `DMN/check_dmn.py` (new)
 
-- Tests a DMN decision table in Camunda Zeebe 8.8.0, the engine the BPMN example runs: `python3 DMN/check_dmn.py <dmn> <cases csv> <log>`.
+- Tests a DMN decision table in Camunda Zeebe 8.8.0, the engine of the BPMN setup of the course example: `python3 DMN/check_dmn.py <dmn> <cases csv> <log>`.
 - Starts the engine in one container, deploys the table, evaluates every case in the csv (the first row names the inputs, every other row is one case) and removes the container again.
 - Writes every request and the engine's answer to the log.
 - We tested the hold rule table `P5_hold_rule.dmn` with it.
